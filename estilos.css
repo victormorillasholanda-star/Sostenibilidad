@@ -28,3 +28,37 @@ table{width:100%;border-collapse:collapse;background:var(--panel);margin:1.5rem 
 th{background:#0b2233;color:#fff}
 th,td{text-align:left;vertical-align:top;padding:.8rem 1rem;border-bottom:1px solid var(--linea)}
 footer{padding:1.5rem;border-top:1px solid var(--linea);font-size:.9rem}
+
+/* Animaciones */
+@view-transition{navigation:auto}
+html{scroll-behavior:smooth}
+header{background:linear-gradient(120deg,#0b2233,#14503f,#0b2233,#1d4a63);background-size:300% 300%;animation:fondo 12s ease infinite}
+header::before{content:"";position:absolute;width:11rem;height:11rem;right:22%;bottom:-3rem;border-radius:0 100% 0 100%;background:linear-gradient(135deg,#b6e582,#4f8f35);opacity:.35;animation:flotar 6s ease-in-out infinite}
+header::after{animation:girar 18s linear infinite}
+h1{animation:entrar .8s both}
+header p{animation:entrar .8s .25s both}
+main{animation:entrar .7s .15s both}
+nav a{transition:.25s}
+nav a:hover{transform:translateY(-3px) scale(1.06)}
+.columnas section{transition:transform .3s,box-shadow .3s,border-color .3s}
+.columnas section:hover{transform:translateY(-10px);border-color:var(--verde);box-shadow:0 1rem 2rem #0004,0 0 1.2rem #7fb04f66}
+.ciclo li{box-shadow:0 0 0 0 #7fb04f99;animation:aparecer .6s both,latido 3s infinite;transition:rotate .5s,scale .3s}
+.ciclo li:nth-child(2){animation-delay:.15s,.6s}
+.ciclo li:nth-child(3){animation-delay:.3s,1.2s}
+.ciclo li:nth-child(4){animation-delay:.45s,1.8s}
+.ciclo li:nth-child(5){animation-delay:.6s,2.4s}
+.ciclo li:hover{rotate:360deg;scale:1.15}
+h2::after{content:"";display:block;width:5rem;height:.35rem;margin-top:.4rem;border-radius:1rem;background:linear-gradient(90deg,#7fb04f,#3fc1a5);animation:linea 1s both}
+tr{transition:background .25s}
+tr:hover td{background:#7fb04f2e}
+@supports (animation-timeline:view()){
+.columnas section,table,main h2{animation:entrar linear both;animation-timeline:view();animation-range:entry 0% entry 60%}
+}
+@keyframes fondo{50%{background-position:100% 50%}}
+@keyframes girar{from{transform:rotate(25deg)}to{transform:rotate(385deg)}}
+@keyframes flotar{50%{translate:0 -2rem;rotate:20deg}}
+@keyframes entrar{from{opacity:0;translate:0 2.5rem}}
+@keyframes aparecer{from{opacity:0;transform:scale(.2)}}
+@keyframes latido{70%{box-shadow:0 0 0 1.1rem #7fb04f00}}
+@keyframes linea{from{width:0}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}@view-transition{navigation:none}}
